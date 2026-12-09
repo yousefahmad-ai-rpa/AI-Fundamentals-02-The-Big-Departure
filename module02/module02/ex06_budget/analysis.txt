@@ -1,0 +1,64 @@
+1. SPENDING BY CATEGORY
+(Amounts in €, expenses only. Income is excluded: 2 salaries = 6,000.00 per month.)
+
+| Category                | 3 months ago | 2 months ago | Last month | Total     |
+|-------------------------|--------------|--------------|------------|-----------|
+| Housing (rent, parking) | 2,110.00     | 2,110.00     | 2,110.00   | 6,330.00  |
+| Food (groceries)        | 570.95       | 847.60       | 578.60     | 1,997.15  |
+| Leisure and eating out  | 232.00       | 342.90       | 72.00      | 646.90    |
+| Utilities and telecom   | 180.40       | 187.10       | 173.60     | 541.10    |
+| Transport               | 164.40       | 208.80       | 164.40     | 537.60    |
+| Insurance               | 134.00       | 134.00       | 134.00     | 402.00    |
+| Subscriptions           | 80.97        | 80.97        | 113.96     | 275.90    |
+| Children and school     | 0.00         | 0.00         | 197.60     | 197.60    |
+| Moving                  | 0.00         | 0.00         | 54.90      | 54.90     |
+| Health                  | 23.80        | 0.00         | 15.40      | 39.20     |
+| Total                   | 3,496.52     | 3,911.37     | 3,614.46   | 11,022.35 |
+
+Category mapping used: Housing = rent + parking; Utilities and telecom = electricity + broadband + phone plan;
+Insurance = 3 insurance direct debits; Subscriptions = StreamGalaxy, Babel Music, Zaphod Fitness Club, Galactic Prime;
+Transport = transport passes + fuel; Leisure = cinema, restaurants, holiday club, water park, bookshop.
+Result: over 3 months, income 18,000.00 - spending 11,022.35 = 6,977.65 left over.
+
+2. ANOMALIES
+
+| Date                    | Label                                  | Amount (€)        | Problem |
+|-------------------------|----------------------------------------|-------------------|---------|
+| 2 months ago, day 14    | CARD HYPERION SUPERMARKET (x2)         | -132.40 (x2)      | Same shop, same day, same amount charged twice: probable duplicate charge. Ask the bank/shop for a refund of 132.40. |
+| Day 12 of every month   | DD STREAMGALAXY (x2)                   | -12.99 (x2); last month -12.99 and -15.99 | Two streaming subscriptions debited on the same day each month (probable duplicate account), and one of them rose to 15.99 last month without notice. |
+| Last month, day 14      | DD GALACTIC PRIME MONTHLY SUBSCRIPTION | -29.99            | New subscription that does not appear in the 2 previous months: was it signed up on purpose? |
+| 2 months ago, day 27    | CARD FUEL ORBITAL STATION 7            | -112.80           | Normal fill-up is 68.40 (months 3 and 1): +44.40 (+65%). Check for a mistake or an unusual trip. |
+| Day 7-8 of every month  | DD VOGON INSURANCE HOME (42.00) + DD TOWEL INSURANCE HOME CONTENTS (38.00) | -80.00 | Two home-related insurance contracts: possible overlap in cover. To verify with the contracts (not certain). |
+
+3. SAVINGS
+
+| Saving                                                         | Calculation                         | Gain over a year (€) |
+|----------------------------------------------------------------|-------------------------------------|----------------------|
+| Cancel the duplicate StreamGalaxy subscription (the 15.99 one) | 15.99 x 12 months                   | 191.88               |
+| Cancel Galactic Prime (new, not needed)                        | 29.99 x 12 months                   | 359.88               |
+| Cancel Zaphod Fitness Club Light City (unusable after the move)| 45.00 x 12 months                   | 540.00               |
+| Total                                                          | 191.88 + 359.88 + 540.00            | 1,091.76             |
+
+Not counted above (to check): refund of the double supermarket charge (132.40, one-off) and the possible insurance overlap (up to 38.00 x 12 = 456.00 per year if the contents cover is redundant).
+
+4. MONTHLY BUDGET ON MAGRATHEA
+
+| Item                    | Monthly amount (€) | Comment |
+|-------------------------|--------------------|---------|
+| Rent                    | 1,650.00           | New rent including charges (replaces rent 2,050 and the Light City parking 60). |
+| Electricity             | 95.00              | Average of the 3 months (95.37); assumed similar. Included in the rent if "charges" cover it: to check. |
+| Broadband               | 35.00              | Same as today. |
+| Phone plan              | 50.00              | Same as today. |
+| Insurance               | 134.00             | Same as today; to renegotiate after the move. |
+| Groceries               | 620.00             | Average of 3 months without the duplicate charge: (1,997.15 - 132.40) / 3 = 621.58. |
+| Local transport pass    | 96.00              | Estimate: Light City pass is no longer valid, assumed same cost on Magrathea. |
+| Fuel                    | 70.00              | Normal fill-up (68.40), without the 112.80 anomaly. |
+| StreamGalaxy (1 account)| 12.99              | The duplicate is cancelled. |
+| Babel Music Family      | 9.99               | Kept. |
+| Leisure and eating out  | 120.00             | Estimate based on cinema, bookshop, outings; fewer restaurants. |
+| Children and school     | 130.00             | School canteen 110 + supplies about 20 (last month only: assumption). |
+| Health                  | 20.00              | Average of occasional pharmacy purchases. |
+| Total                   | 3,042.98           | Removed: Zaphod Fitness Club, Light City parking, Galactic Prime, duplicate StreamGalaxy. |
+
+With 6,000.00 of monthly income, about 2,957.02 per month remains for moving costs and savings.
+(Assumes both salaries continue after the move: to confirm.)

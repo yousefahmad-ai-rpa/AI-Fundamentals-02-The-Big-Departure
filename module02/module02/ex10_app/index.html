@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Magrathea Move Planner</title>
+<style>
+  :root {
+    --bg: #101826;
+    --card: #1b2638;
+    --text: #eef2f8;
+    --muted: #9fb0c8;
+    --accent: #ffc94d;
+    --ok: #4cc38a;
+    --danger: #ff6b6b;
+    --border: #2b3a53;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.4;
+  }
+  main {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 24px 16px 48px;
+  }
+  h1 { font-size: 1.6rem; margin: 0 0 4px; }
+  .subtitle { color: var(--muted); margin: 0 0 20px; }
+  section {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+    margin-bottom: 16px;
+  }
+  h2 { font-size: 1.05rem; margin: 0 0 12px; color: var(--accent); }
+
+  /* Countdown */
+  .countdown { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; text-align: center; }
+  .unit { background: var(--bg); border-radius: 10px; padding: 10px 4px; }
+  .unit .num { font-size: 1.9rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .unit .lbl { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+  .target { color: var(--muted); font-size: 0.85rem; margin: 10px 0 0; text-align: center; }
+  .arrived { text-align: center; font-size: 1.3rem; font-weight: 700; color: var(--ok); }
+
+  /* Progress */
+  .bar { height: 18px; background: var(--bg); border-radius: 999px; overflow: hidden; border: 1px solid var(--border); }
+  .bar-fill { height: 100%; width: 0; background: linear-gradient(90deg, var(--accent), var(--ok)); transition: width .3s ease; }
+  .progress-text { margin: 8px 0 0; color: var(--muted); font-size: 0.9rem; }
+
+  /* Form */
+  form { display: flex; gap: 8px; margin-bottom: 12px; }
+  input[type="text"] {
+    flex: 1; min-width: 0;
+    padding: 11px 12px; font-size: 1rem;
+    border-radius: 10px; border: 1px solid var(--border);
+    background: var(--bg); color: var(--text);
+  }
+  input[type="text"]:focus { outline: 2px solid var(--accent); }
+  button {
+    cursor: pointer; font-size: 1rem; border: 0; border-radius: 10px;
+    padding: 11px 16px; font-weight: 600;
+  }
+  .add { background: var(--accent); color: #1a1a1a; }
+  .del { background: transparent; color: var(--danger); font-size: 1.2rem; padding: 4px 10px; }
+  .del:hover { background: rgba(255,107,107,.15); }
+
+  ul { list-style: none; margin: 0; padding: 0; }
+  li {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 6px; border-bottom: 1px solid var(--border);
+  }
+  li:last-child { border-bottom: 0; }
+  li input[type="checkbox"] { width: 22px; height: 22px; flex-shrink: 0; accent-color: var(--ok); cursor: pointer; }
+  li span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  li.done span { text-decoration: line-through; color: var(--muted); }
+  .empty { color: var(--muted); text-align: center; padding: 12px 0; margin: 0; }
+
+  @media (max-width: 480px) {
+    main { padding: 16px 10px 32px; }
+    h1 { font-size: 1.35rem; }
+    .unit .num { font-size: 1.4rem; }
+    .unit .lbl { font-size: 0.65rem; }
+    section { padding: 14px; }
+    form { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>🚀 Magrathea Move Planner</h1>
+  <p class="subtitle">Everything to do before the big departure.</p>
+
+  <section aria-label="Countdown">
+    <h2>Countdown to the move</h2>
+    <div id="countdown" class="countdown">
+      <div class="unit"><div class="num" id="d">0</div><div class="lbl">days</div></div>
+      <div class="unit"><div class="num" id="h">00</div><div class="lbl">hours</div></div>
+      <div class="unit"><div class="num" id="m">00</div><div class="lbl">minutes</div></div>
+      <div class="unit"><div class="num" id="s">00</div><div class="lbl">seconds</div></div>
+    </div>
+    <p class="target">Moving day: Wednesday 13 January 2027, 8:00 am</p>
+  </section>
+
+  <section aria-label="Progress">
+    <h2>Progress</h2>
+    <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="bar">
+      <div class="bar-fill" id="fill"></div>
+    </div>
+    <p class="progress-text" id="progressText">0% done</p>
+  </section>
+
+  <section aria-label="Tasks">
+    <h2>Tasks</h2>
+    <form id="form">
+      <input type="text" id="input" placeholder="Add a task (e.g. Book the movers)" maxlength="200" autocomplete="off" aria-label="New task">
+      <button type="submit" class="add">Add</button>
+    </form>
+    <ul id="list"></ul>
+    <p class="empty" id="empty">No tasks yet. Add your first one!</p>
+  </section>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  // Moving day: exactly 5 weeks after Wednesday 9 December 2026 = Wednesday 13 January 2027, 8:00 am (local time).
+  var TARGET = new Date(2027, 0, 13, 8, 0, 0); // month is 0-based: 0 = January
+  var STORAGE_KEY = "magrathea-move-tasks-v1";
+
+  var tasks = [];
+  var listEl = document.getElementById("list");
+  var emptyEl = document.getElementById("empty");
+  var inputEl = document.getElementById("input");
+  var fillEl = document.getElementById("fill");
+  var barEl = document.getElementById("bar");
+  var progressText = document.getElementById("progressText");
+
+  // ---------- Storage (wrapped: it can fail in some browsers/contexts) ----------
+  function load() {
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      var parsed = raw ? JSON.parse(raw) : [];
+      if (Array.isArray(parsed)) {
+        tasks = parsed.filter(function (t) { return t && typeof t.text === "string"; });
+      }
+    } catch (e) { tasks = []; }
+  }
+  function save() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks)); } catch (e) { /* ignore */ }
+  }
+
+  // ---------- Tasks ----------
+  function render() {
+    listEl.innerHTML = "";
+    tasks.forEach(function (task, index) {
+      var li = document.createElement("li");
+      if (task.done) li.className = "done";
+
+      var cb = document.createElement("input");
+      cb.type = "checkbox";
+      cb.checked = !!task.done;
+      cb.setAttribute("aria-label", "Mark done: " + task.text);
+      cb.addEventListener("change", function () {
+        tasks[index].done = cb.checked;
+        save(); render();
+      });
+
+      var span = document.createElement("span");
+      span.textContent = task.text; // textContent: safe against HTML injection
+
+      var del = document.createElement("button");
+      del.type = "button";
+      del.className = "del";
+      del.textContent = "✕";
+      del.setAttribute("aria-label", "Delete task: " + task.text);
+      del.addEventListener("click", function () {
+        tasks.splice(index, 1);
+        save(); render();
+      });
+
+      li.appendChild(cb); li.appendChild(span); li.appendChild(del);
+      listEl.appendChild(li);
+    });
+
+    emptyEl.style.display = tasks.length ? "none" : "block";
+
+    var done = tasks.filter(function (t) { return t.done; }).length;
+    var pct = tasks.length ? Math.round(done / tasks.length * 100) : 0;
+    fillEl.style.width = pct + "%";
+    barEl.setAttribute("aria-valuenow", pct);
+    progressText.textContent = pct + "% done" + (tasks.length ? " (" + done + " of " + tasks.length + " tasks)" : "");
+  }
+
+  document.getElementById("form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var text = inputEl.value.trim();
+    if (!text) return;
+    tasks.push({ text: text, done: false });
+    inputEl.value = "";
+    save(); render();
+    inputEl.focus();
+  });
+
+  // ---------- Countdown ----------
+  function pad(n) { return n < 10 ? "0" + n : "" + n; }
+  function tick() {
+    var diff = TARGET.getTime() - Date.now();
+    var box = document.getElementById("countdown");
+    if (diff <= 0) {
+      box.innerHTML = '<div class="arrived" style="grid-column:1/-1">🎉 It is moving day! Welcome to Magrathea.</div>';
+      return;
+    }
+    var total = Math.floor(diff / 1000);
+    document.getElementById("d").textContent = Math.floor(total / 86400);
+    document.getElementById("h").textContent = pad(Math.floor(total % 86400 / 3600));
+    document.getElementById("m").textContent = pad(Math.floor(total % 3600 / 60));
+    document.getElementById("s").textContent = pad(total % 60);
+  }
+
+  load(); render(); tick();
+  setInterval(tick, 1000);
+})();
+</script>
+</body>
+</html>
